@@ -10,348 +10,468 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Brandon Alfredo Hernandez',
+      title: 'Mi Perfil',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: const MyHomePage(),
+      home: const ProfilePage(),
     );
   }
 }
 
-class MyHomePage extends StatelessWidget {
-  const MyHomePage({super.key});
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
+      body: SingleChildScrollView(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ============ ENCABEZADO ============
-            _buildHeader(),
+            // ===== HEADER CON GRADIENTE =====
+            Container(
+              height: 280,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Colors.deepPurple.shade700,
+                    Colors.purple.shade400,
+                    Colors.pink.shade300,
+                  ],
+                ),
+              ),
+              child: SafeArea(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // SNIPPET 1: Column básica - Menú superior
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          IconButton(
+                            icon: const Icon(
+                              Icons.arrow_back,
+                              color: Colors.white,
+                              size: 28,
+                            ),
+                            onPressed: () {},
+                          ),
+                          IconButton(
+                            icon: const Icon(
+                              Icons.more_vert,
+                              color: Colors.white,
+                              size: 28,
+                            ),
+                            onPressed: () {},
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    // Foto de perfil y nombre
+                    Center(
+                      child: Column(
+                        children: [
+                          Container(
+                            width: 100,
+                            height: 100,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              border: Border.all(color: Colors.white, width: 4),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withOpacity(0.3),
+                                  blurRadius: 15,
+                                  offset: const Offset(0, 5),
+                                ),
+                              ],
+                            ),
+                            child: const CircleAvatar(
+                              radius: 48,
+                              backgroundColor: Colors.white,
+                              child: Icon(
+                                Icons.person,
+                                size: 50,
+                                color: Colors.deepPurple,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          const Text(
+                            'Brandon Alfredo Hernandez Rodriguez',
+                            style: TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Diseñadora UI/UX',
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.white70,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            // ===== ESTADÍSTICAS =====
+            // SNIPPET 3: Expanded & flex (proporciones)
+            Transform.translate(
+              offset: const Offset(0, -30),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.1),
+                        blurRadius: 20,
+                        offset: const Offset(0, 5),
+                      ),
+                    ],
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: _buildStatColumn(
+                            '328',
+                            'Proyectos',
+                            Colors.blue,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          flex: 2,
+                          child: _buildStatColumn(
+                            '1.2K',
+                            'Seguidores',
+                            Colors.purple,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          flex: 1,
+                          child: _buildStatColumn('89', 'Likes', Colors.pink),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+            // ===== ACCIONES RÁPIDAS =====
+            // SNIPPET 2: Row con espacios (spaceBetween)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.orange.shade300,
+                      Colors.deepOrange.shade400,
+                    ],
+                  ),
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.orange.withOpacity(0.3),
+                      blurRadius: 15,
+                      offset: const Offset(0, 5),
+                    ),
+                  ],
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _buildActionButton(Icons.chat_bubble, 'Mensaje'),
+                    _buildActionButton(Icons.videocam, 'Video'),
+                    _buildActionButton(Icons.mail, 'Email'),
+                  ],
+                ),
+              ),
+            ),
+
+            // ===== SOBRE MÍ =====
+            // SNIPPET 6: Row con texto largo (Expanded evita overflow)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Sobre mí',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(16),
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade50,
+                      borderRadius: BorderRadius.circular(15),
+                      border: Border.all(color: Colors.grey.shade200),
+                    ),
+                    child: Row(
+                      children: const [
+                        Icon(Icons.info_outline, color: Colors.deepPurple),
+                        SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            'Apasionada por crear experiencias digitales increíbles. Me encanta combinar diseño y funcionalidad para resolver problemas de usuarios reales.',
+                            style: TextStyle(fontSize: 15, height: 1.5),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
 
             const SizedBox(height: 24),
 
-            // ============ TRES TARJETAS COLORIDAS ============
-            _buildColorfulCards(),
+            // ===== HABILIDADES =====
+            // SNIPPET 4: crossAxisAlignment.stretch en Column
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Habilidades',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 12),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildSkillBar('Flutter & Dart', 0.9, Colors.blue),
+                      const SizedBox(height: 12),
+                      _buildSkillBar('UI/UX Design', 0.85, Colors.purple),
+                      const SizedBox(height: 12),
+                      _buildSkillBar('Figma & Adobe XD', 0.95, Colors.pink),
+                    ],
+                  ),
+                ],
+              ),
+            ),
 
             const SizedBox(height: 24),
 
-            // ============ DOS SECCIONES GRANDES ============
-            Expanded(child: _buildDataSections()),
+            // ===== EXPERIENCIA =====
+            // SNIPPET 5: Baseline (Row con textos)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Experiencia',
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExperienceCard(
+                    'Tech Solutions Inc.',
+                    'Senior UI Designer',
+                    '2021',
+                    '2024',
+                    Colors.teal,
+                  ),
+                  const SizedBox(height: 12),
+                  _buildExperienceCard(
+                    'Creative Studio',
+                    'UI/UX Designer',
+                    '2019',
+                    '2021',
+                    Colors.indigo,
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 40),
           ],
         ),
       ),
     );
   }
 
-  // ENCABEZADO: Logo + Nombre + Ícono
-  Widget _buildHeader() {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Colors.deepPurple, Colors.purpleAccent],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+  Widget _buildStatColumn(String value, String label, Color color) {
+    return Column(
+      children: [
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
         ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.deepPurple.withOpacity(0.3),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          // Logo
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(
-              Icons.flutter_dash,
-              color: Colors.deepPurple,
-              size: 32,
-            ),
-          ),
-
-          // Nombre de la App
-          const Text(
-            'Brandon Alfredo Hernandez',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 1.2,
-            ),
-          ),
-
-          // Ícono de menú
-          Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: const Icon(Icons.menu, color: Colors.white, size: 28),
-          ),
-        ],
-      ),
+        const SizedBox(height: 4),
+        Text(
+          label,
+          style: TextStyle(fontSize: 12, color: Colors.grey.shade600),
+          textAlign: TextAlign.center,
+        ),
+      ],
     );
   }
 
-  // TRES TARJETAS COLORIDAS
-  Widget _buildColorfulCards() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+  Widget _buildActionButton(IconData icon, String label) {
+    return Column(
       children: [
-        Expanded(
-          child: _buildCard(
-            color: Colors.blue,
-            icon: Icons.star,
-            title: 'Premium',
-            value: '150',
+        Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.3),
+            borderRadius: BorderRadius.circular(15),
           ),
+          child: Icon(icon, color: Colors.white, size: 28),
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildCard(
-            color: Colors.orange,
-            icon: Icons.trending_up,
-            title: 'Ventas',
-            value: '2.5K',
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: _buildCard(
-            color: Colors.green,
-            icon: Icons.people,
-            title: 'Usuarios',
-            value: '890',
+        const SizedBox(height: 8),
+        Text(
+          label,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 12,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ],
     );
   }
 
-  // TARJETA INDIVIDUAL
-  Widget _buildCard({
-    required Color color,
-    required IconData icon,
-    required String title,
-    required String value,
-  }) {
+  Widget _buildSkillBar(String skill, double progress, Color color) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(16),
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: Colors.grey.shade200),
         boxShadow: [
           BoxShadow(
-            color: color.withOpacity(0.4),
-            blurRadius: 8,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Icon(icon, color: Colors.white, size: 36),
-          const SizedBox(height: 8),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            title,
-            style: const TextStyle(
-              color: Colors.white70,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // DOS SECCIONES GRANDES DE DATOS
-  Widget _buildDataSections() {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Expanded(
-          child: _buildDataSection(
-            title: 'Estadísticas Mensuales',
-            icon: Icons.bar_chart,
-            gradientColors: [Colors.pink, Colors.pinkAccent],
-            content: _buildStatsList(),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Expanded(
-          child: _buildDataSection(
-            title: 'Actividad Reciente',
-            icon: Icons.notifications_active,
-            gradientColors: [Colors.teal, Colors.tealAccent],
-            content: _buildActivityList(),
-          ),
-        ),
-      ],
-    );
-  }
-
-  // SECCIÓN DE DATOS INDIVIDUAL
-  Widget _buildDataSection({
-    required String title,
-    required IconData icon,
-    required List<Color> gradientColors,
-    required Widget content,
-  }) {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: gradientColors,
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: gradientColors[0].withOpacity(0.3),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 2),
           ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          Text(
+            skill,
+            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+          ),
+          const SizedBox(height: 8),
+          Stack(
             children: [
-              Icon(icon, color: Colors.white, size: 28),
-              const SizedBox(width: 12),
-              Text(
-                title,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+              Container(
+                height: 8,
+                decoration: BoxDecoration(
+                  color: Colors.grey.shade200,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              FractionallySizedBox(
+                widthFactor: progress,
+                child: Container(
+                  height: 8,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [color, color.withOpacity(0.6)],
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          Expanded(child: content),
         ],
       ),
     );
   }
 
-  // LISTA DE ESTADÍSTICAS
-  Widget _buildStatsList() {
-    return ListView(
-      children: [
-        _buildStatItem('Ingresos', '\$12,450', Icons.attach_money),
-        _buildStatItem('Nuevos Clientes', '45', Icons.person_add),
-        _buildStatItem('Productos Vendidos', '328', Icons.shopping_cart),
-        _buildStatItem('Calificación', '4.8 ⭐', Icons.star_rate),
-      ],
-    );
-  }
-
-  Widget _buildStatItem(String label, String value, IconData icon) {
+  Widget _buildExperienceCard(
+    String company,
+    String position,
+    String startYear,
+    String endYear,
+    Color color,
+  ) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(12),
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: color.withOpacity(0.3)),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Text(
+            company,
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: color,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            position,
+            style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 8),
+          // SNIPPET 5: Baseline alignment
           Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
             children: [
-              Icon(icon, color: Colors.white, size: 20),
-              const SizedBox(width: 12),
               Text(
-                label,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+                startYear,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
+              ),
+              const SizedBox(width: 8),
+              const Text(
+                'hasta',
+                style: TextStyle(fontSize: 12, color: Colors.grey),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                endYear,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: color,
+                ),
               ),
             ],
-          ),
-          Text(
-            value,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 16,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  // LISTA DE ACTIVIDADES
-  Widget _buildActivityList() {
-    return ListView(
-      children: [
-        _buildActivityItem('Nuevo pedido recibido', 'Hace 5 min'),
-        _buildActivityItem('Usuario registrado', 'Hace 15 min'),
-        _buildActivityItem('Pago procesado', 'Hace 1 hora'),
-        _buildActivityItem('Reseña recibida', 'Hace 2 horas'),
-      ],
-    );
-  }
-
-  Widget _buildActivityItem(String activity, String time) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.2),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: Text(
-              activity,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
-            ),
-          ),
-          Text(
-            time,
-            style: const TextStyle(color: Colors.white70, fontSize: 12),
           ),
         ],
       ),
